@@ -1,0 +1,35 @@
+---
+import { getCollection } from 'astro:content'
+import Layout from '../../layouts/Layout.astro'
+
+const posts = await getCollection('posts', ({ data }) => !data.draft)
+const counts = new Map<string, number>()
+for (const post of posts) {
+  for (const tag of post.data.tags) {
+    counts.set(tag, (counts.get(tag) ?? 0) + 1)
+  }
+}
+const tags = [...counts.entries()].sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0]))
+---
+
+<Layout title="Tags" current="tags">
+  <section class="ep-column-u-Container">
+    <div class="ep-column-SectionHead">
+      <h2 class="ep-column-SectionHead-title">Tags</h2>
+      <span class="ep-column-SectionHead-aside">{tags.length}</span>
+    </div>
+    {tags.length === 0 ? (
+      <div class="ep-column-Empty">No tags yet. Add some in your post frontmatter.</div>
+    ) : (
+      <ul class="ep-column-TagRow" style="padding:0.5rem 0;">
+        {tags.map(([tag, count]) => (
+          <li>
+            <a class="ep-column-Tag" href={`${import.meta.env.BASE_URL}tags/${encodeURIComponent(tag)}/`}>
+              {tag} · {count}
+            </a>
+          </li>
+        ))}
+      </ul>
+    )}
+  </section>
+</Layout>

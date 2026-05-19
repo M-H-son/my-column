@@ -1,0 +1,68 @@
+---
+import themeFile from '../../config/theme.json'
+
+const defaultMode =
+  themeFile.colorMode === 'light' || themeFile.colorMode === 'dark' || themeFile.colorMode === 'system'
+    ? themeFile.colorMode
+    : 'system'
+---
+
+<div
+  class="ep-column-ThemeToggle"
+  role="group"
+  aria-label="Theme"
+  data-ep-theme-toggle
+  data-default-mode={defaultMode}
+>
+  <button type="button" class="ep-column-ThemeToggle-btn" data-ep-theme-mode="system" aria-pressed="false">
+    System
+  </button>
+  <button type="button" class="ep-column-ThemeToggle-btn" data-ep-theme-mode="light" aria-pressed="false">
+    Light
+  </button>
+  <button type="button" class="ep-column-ThemeToggle-btn" data-ep-theme-mode="dark" aria-pressed="false">
+    Dark
+  </button>
+</div>
+
+<script>
+  const root = document.documentElement
+  const group = document.querySelector('[data-ep-theme-toggle]')
+  if (!group) throw new Error('Theme toggle missing')
+
+  const storageKey = 'ep-column-color-mode'
+  const defaultMode = group.getAttribute('data-default-mode') || 'system'
+  const buttons = group.querySelectorAll('[data-ep-theme-mode]')
+
+  function readStored() {
+    try {
+      const stored = localStorage.getItem(storageKey)
+      if (stored === 'light' || stored === 'dark' || stored === 'system') return stored
+    } catch {
+      /* ignore */
+    }
+    return defaultMode
+  }
+
+  function apply(mode) {
+    root.setAttribute('data-ep-color-mode', mode)
+    try {
+      localStorage.setItem(storageKey, mode)
+    } catch {
+      /* ignore */
+    }
+    buttons.forEach((btn) => {
+      const active = btn.getAttribute('data-ep-theme-mode') === mode
+      btn.setAttribute('aria-pressed', active ? 'true' : 'false')
+    })
+  }
+
+  buttons.forEach((btn) => {
+    btn.addEventListener('click', () => {
+      const mode = btn.getAttribute('data-ep-theme-mode')
+      if (mode === 'light' || mode === 'dark' || mode === 'system') apply(mode)
+    })
+  })
+
+  apply(readStored())
+</script>

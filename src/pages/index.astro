@@ -1,0 +1,37 @@
+---
+import { getCollection } from 'astro:content'
+import Layout from '../layouts/Layout.astro'
+import ColumnPostFeed from '../components/ColumnPostFeed.astro'
+import themeFile from '../../config/theme.json'
+
+const all = await getCollection('posts', ({ data }) => !data.draft)
+const sorted = all.sort((a, b) => {
+  const ad = (a.data.updatedAt ?? a.data.createdAt)?.getTime() ?? 0
+  const bd = (b.data.updatedAt ?? b.data.createdAt)?.getTime() ?? 0
+  return bd - ad
+})
+
+const composition =
+  themeFile.layoutComposition === 'magazine' ? 'magazine' : themeFile.layoutComposition === 'journal' ? 'journal' : 'readingRoom'
+const recentLimit = composition === 'magazine' ? 7 : composition === 'journal' ? 12 : 5
+const recent = sorted.slice(0, recentLimit)
+const hasMore = sorted.length > recent.length
+---
+
+<Layout current="home">
+  <section class="ep-column-u-Container">
+    <div class="ep-column-SectionHead">
+      <h2 class="ep-column-SectionHead-title">
+        {composition === 'journal' ? 'Journal' : composition === 'magazine' ? 'Latest' : 'Recent'}
+      </h2>
+      {hasMore ? (
+        <a class="ep-column-SectionHead-link" href={`${import.meta.env.BASE_URL}posts/`}>See all →</a>
+      ) : null}
+    </div>
+    {recent.length === 0 ? (
+      <div class="ep-column-Empty">No posts yet. Write something in Emprint and publish.</div>
+    ) : (
+      <ColumnPostFeed posts={recent} catalog={sorted} mode="home" />
+    )}
+  </section>
+</Layout>

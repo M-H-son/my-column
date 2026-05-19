@@ -1,0 +1,54 @@
+{
+  "contractVersion": 1,
+  "anthology": "column",
+  "classPrefix": "ep-column",
+  "layoutComposition": "readingRoom",
+  "colorMode": "system",
+  "tokens": {
+    "color": {
+      "bg": "#faf8f4",
+      "surface": "#ffffff",
+      "ink": "#181715",
+      "muted": "#6c6962",
+      "rule": "#e8e4dc",
+      "accent": "#f97316",
+      "accentSoft": "rgba(249, 115, 22, 0.12)"
+    },
+    "font": {
+      "sans": "ui-sans-serif, system-ui, 'Inter', 'Pretendard', 'Apple SD Gothic Neo', sans-serif",
+      "serif": "'Iowan Old Style', 'Source Serif Pro', 'Noto Serif KR', Georgia, serif",
+      "mono": "ui-monospace, SFMono-Regular, Menlo, 'JetBrains Mono', monospace"
+    },
+    "layout": {
+      "measure": "36rem",
+      "wide": "48rem"
+    },
+    "radius": {
+      "sm": "4px",
+      "md": "8px",
+      "pill": "999px"
+    }
+  },
+  "modes": {
+    "dark": {
+      "color": {
+        "bg": "#14130f",
+        "surface": "#1a1814",
+        "ink": "#f1ece2",
+        "muted": "#948d80",
+        "rule": "#2a261f",
+        "accent": "#f97316",
+        "accentSoft": "rgba(249, 115, 22, 0.14)"
+      }
+    }
+  },
+  "landingIntro": {
+    "enabled": true,
+    "variant": "terminal",
+    "message": "Your content belongs to you.",
+    "typingDelayMs": 52,
+    "pauseBeforeFadeMs": 900,
+    "fadeDurationMs": 750,
+    "showOnce": true
+  }
+}

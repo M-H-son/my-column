@@ -1,0 +1,36 @@
+---
+import { getCollection } from 'astro:content'
+import Layout from '../../layouts/Layout.astro'
+import ColumnPostFeed from '../../components/ColumnPostFeed.astro'
+
+export async function getStaticPaths() {
+  const posts = await getCollection('posts', ({ data }) => !data.draft)
+  const tagSet = new Set<string>()
+  for (const p of posts) for (const t of p.data.tags) tagSet.add(t)
+  return [...tagSet].map((tag) => ({
+    params: { tag },
+    props: {
+      tag,
+      posts: posts
+        .filter((p) => p.data.tags.includes(tag))
+        .sort((a, b) => {
+          const ad = (a.data.updatedAt ?? a.data.createdAt)?.getTime() ?? 0
+          const bd = (b.data.updatedAt ?? b.data.createdAt)?.getTime() ?? 0
+          return bd - ad
+        })
+    }
+  }))
+}
+
+const { tag, posts } = Astro.props
+---
+
+<Layout title={`#${tag}`} current="tags">
+  <section class="ep-column-u-Container">
+    <div class="ep-column-SectionHead">
+      <h2 class="ep-column-SectionHead-title">#{tag}</h2>
+      <span class="ep-column-SectionHead-aside">{posts.length}</span>
+    </div>
+    <ColumnPostFeed posts={posts} catalog={posts} mode="archive" />
+  </section>
+</Layout>

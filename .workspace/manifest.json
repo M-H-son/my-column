@@ -1,0 +1,11 @@
+{
+  "name": "my-column",
+  "title": "my-column",
+  "description": "test",
+  "locale": "en",
+  "workspaceType": "creator",
+  "siteProjectKind": "column",
+  "templateId": "blog",
+  "themeColor": "#f97316",
+  "layoutStyle": "editorial"
+}

@@ -1,0 +1,62 @@
+/*
+ * AUTO-GENERATED from config/theme.json
+ * Visitor theme: data-ep-color-mode on <html> (system | light | dark)
+ * Default when unset: system (theme.json colorMode)
+ * Component class names: docs/component-contract.md
+ */
+:root {
+  --ep-column-color-bg: #faf8f4;
+  --ep-column-color-surface: #ffffff;
+  --ep-column-color-ink: #181715;
+  --ep-column-color-muted: #6c6962;
+  --ep-column-color-rule: #e8e4dc;
+  --ep-column-color-accent: #f97316;
+  --ep-column-color-accent-soft: rgba(249, 115, 22, 0.12);
+}
+:root {
+  --ep-column-font-sans: ui-sans-serif, system-ui, 'Inter', 'Pretendard', 'Apple SD Gothic Neo', sans-serif;
+  --ep-column-font-serif: 'Iowan Old Style', 'Source Serif Pro', 'Noto Serif KR', Georgia, serif;
+  --ep-column-font-mono: ui-monospace, SFMono-Regular, Menlo, 'JetBrains Mono', monospace;
+  --ep-column-layout-measure: 36rem;
+  --ep-column-layout-wide: 48rem;
+  --ep-column-radius-sm: 4px;
+  --ep-column-radius-md: 8px;
+  --ep-column-radius-pill: 999px;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-ep-color-mode]), :root[data-ep-color-mode="system"] {
+    --ep-column-color-bg: #14130f;
+    --ep-column-color-surface: #1a1814;
+    --ep-column-color-ink: #f1ece2;
+    --ep-column-color-muted: #948d80;
+    --ep-column-color-rule: #2a261f;
+    --ep-column-color-accent: #f97316;
+    --ep-column-color-accent-soft: rgba(249, 115, 22, 0.14);
+  }
+}
+
+:root[data-ep-color-mode="dark"] {
+  --ep-column-color-bg: #14130f;
+  --ep-column-color-surface: #1a1814;
+  --ep-column-color-ink: #f1ece2;
+  --ep-column-color-muted: #948d80;
+  --ep-column-color-rule: #2a261f;
+  --ep-column-color-accent: #f97316;
+  --ep-column-color-accent-soft: rgba(249, 115, 22, 0.14);
+}
+
+:root[data-ep-color-mode="light"] {
+  --ep-column-color-bg: #faf8f4;
+  --ep-column-color-surface: #ffffff;
+  --ep-column-color-ink: #181715;
+  --ep-column-color-muted: #6c6962;
+  --ep-column-color-rule: #e8e4dc;
+  --ep-column-color-accent: #f97316;
+  --ep-column-color-accent-soft: rgba(249, 115, 22, 0.12);
+}
+:root[data-ep-color-mode="light"] { color-scheme: light; }
+:root[data-ep-color-mode="dark"] { color-scheme: dark; }
+:root {
+  --ep-column-layout-composition: readingRoom;
+}

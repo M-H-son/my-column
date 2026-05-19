@@ -1,0 +1,19 @@
+{
+  "name": "emprint-site",
+  "type": "module",
+  "version": "0.0.1",
+  "private": true,
+  "scripts": {
+    "sync:theme": "node ./scripts/sync-theme.mjs",
+    "sync:assets": "node ./scripts/sync-assets.mjs",
+    "predev": "node ./scripts/sync-theme.mjs && node ./scripts/sync-assets.mjs",
+    "prebuild": "node ./scripts/sync-theme.mjs && node ./scripts/sync-assets.mjs",
+    "theme:sync": "npm run sync:theme",
+    "dev": "astro dev",
+    "build": "astro build",
+    "preview": "astro preview"
+  },
+  "dependencies": {
+    "astro": "^6.3.1"
+  }
+}

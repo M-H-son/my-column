@@ -1,0 +1,43 @@
+---
+import type { CollectionEntry } from 'astro:content'
+import { formatDate } from '../lib/site'
+
+interface Props {
+  post: CollectionEntry<'posts'>
+  variant?: 'default' | 'featured' | 'compact'
+}
+
+const { post, variant = 'default' } = Astro.props
+const date = post.data.updatedAt ?? post.data.createdAt
+const href = `${import.meta.env.BASE_URL}posts/${post.id}/`
+const cardClass =
+  variant === 'featured'
+    ? `ep-column-PostCard ep-column-PostCard-featured`
+    : variant === 'compact'
+      ? `ep-column-PostCard ep-column-PostCard-compact`
+      : 'ep-column-PostCard'
+const showTags = variant !== 'compact'
+const showDesc = variant === 'featured' || variant === 'default'
+---
+
+<li>
+  <a class={cardClass} href={href}>
+    <h3 class="ep-column-PostCard-title">{post.data.title}</h3>
+    <div class="ep-column-PostCard-meta">
+      {date ? <span>{formatDate(date)}</span> : null}
+      {showTags && post.data.tags.length > 0 ? (
+        <>
+          <span aria-hidden> · </span>
+          <ul class="ep-column-TagRow" style="display:inline-flex;">
+            {post.data.tags.slice(0, 4).map((t: string) => (
+              <li><span class="ep-column-Tag">{t}</span></li>
+            ))}
+          </ul>
+        </>
+      ) : null}
+    </div>
+    {showDesc && post.data.description ? (
+      <p class="ep-column-PostCard-desc">{post.data.description}</p>
+    ) : null}
+  </a>
+</li>
